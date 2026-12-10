@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>Department Management</title>
+
+    <link rel="icon" href="/logo.png?v=2">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Department Management</h1>
+
+        <p>Student Attendance Management System</p>
+
+    </header>
+
+
+    <main>
+
+        <!-- Admin Navigation -->
+
+       <nav class="admin-navigation">
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/students.html" id="studentsLink">Students</a>            
+            <a href="/teachers.html" id="teachersLink">Teachers</a>
+            <a href="/departments.html">Departments</a>
+            <a href="/classes.html">Classes</a>
+            <a href="/subjects.html">Subjects</a>
+            <a href="/assignments.html">Assignments</a>
+            <a href="/attendance.html">Attendance</a>
+        </nav>
+
+
+        <!-- Add Department Section -->
+
+        <section class="add-student-section">
+
+            <h2 id="departmentFormTitle">
+                Add New Department
+            </h2>
+
+            <form id="addDepartmentForm">
+
+                <label for="departmentName">
+                    Department Name
+                </label>
+
+                <input
+                    type="text"
+                    id="departmentName"
+                    placeholder="Enter department name"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="departmentCode">
+                    Department Code
+                </label>
+
+                <input
+                    type="text"
+                    id="departmentCode"
+                    placeholder="Enter department code"
+                    maxlength="20"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    id="departmentSubmitButton"
+                >
+                    Add Department
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelDepartmentEdit"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="addDepartmentMessage"></p>
+
+        </section>
+
+
+        <!-- Department Records Section -->
+
+        <section>
+
+            <h2>Department Records</h2>
+
+            <p id="departmentMessage">
+                Loading departments...
+            </p>
+
+
+            <!-- Search Department -->
+
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="departmentSearch"
+                    placeholder="Search by department name or code..."
+                    aria-label="Search departments"
+                >
+
+            </div>
+
+
+            <!-- Department Table -->
+
+            <div class="table-responsive">
+
+                <table id="departmentTable">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Department Name</th>
+
+                            <th>Department Code</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="departmentTableBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Pagination -->
+
+            <div class="pagination-container">
+
+                <button
+                    type="button"
+                    id="prevPage"
+                    disabled
+                >
+                    Previous
+                </button>
+
+                <span id="pageInfo">
+                    Page 1 of 1
+                </span>
+
+                <button
+                    type="button"
+                    id="nextPage"
+                    disabled
+                >
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <br>
+
+        <a href="/admin-dashboard.html">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+
+    <footer>
+
+        <p>Student Attendance Management System</p>
+
+    </footer>
+
+
+    <script src="/js/departments.js"></script>
+
+</body>
+
+</html>

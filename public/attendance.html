@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Attendance Management</title>
+    <link rel="icon" type="image/png" href="/logo.png?v=2">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Attendance Management</h1>
+        <p>Student Attendance Management System</p>
+    </header>
+
+    <main>
+
+        <!-- Admin Navigation -->
+        <nav class="admin-navigation">
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/students.html">Students</a>
+            <a href="/teachers.html">Teachers</a>
+            <a href="/departments.html">Departments</a>
+            <a href="/classes.html">Classes</a>
+            <a href="/subjects.html">Subjects</a>
+            <a href="/assignments.html">Assignments</a>
+            <a href="/attendance.html">Attendance</a>
+        </nav>
+
+        <!-- Mark Attendance -->
+        <section class="add-student-section">
+
+            <h2>Mark Student Attendance</h2>
+
+            <form id="addAttendanceForm">
+
+                <label for="classId">Class</label>
+                <select id="classId" required>
+                    <option value="">Select Class</option>
+                </select>
+
+                <label for="teacherId">Teacher</label>
+                <select id="teacherId" required>
+                    <option value="">Select Teacher</option>
+                </select>
+
+                <label for="subjectId">Subject</label>
+                <select id="subjectId" required>
+                    <option value="">Select Subject</option>
+                </select>
+
+                <label for="studentId">Student</label>
+                <select id="studentId" required>
+                    <option value="">Select Student</option>
+                </select>
+
+                <label for="attendanceDate">
+                    Attendance Date
+                </label>
+
+                <input
+                    type="date"
+                    id="attendanceDate"
+                    required
+                >
+
+                <label for="attendanceStatus">Status</label>
+
+                <select id="attendanceStatus" required>
+                    <option value="">Select Status</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Late">Late</option>
+                </select>
+
+                <label for="attendanceRemarks">Remarks</label>
+
+                <textarea
+                    id="attendanceRemarks"
+                    placeholder="Optional remarks"
+                    rows="3"
+                ></textarea>
+
+                <button type="submit">
+                    Mark Attendance
+                </button>
+
+            </form>
+
+            <p id="addAttendanceMessage"></p>
+
+        </section>
+
+
+        <!-- Attendance Records -->
+        <section>
+
+            <h2>Attendance Records</h2>
+
+            <!-- Date Filter -->
+            <div class="attendance-date-filter">
+
+                <label for="attendanceDateFilter">
+                    Select Date:
+                </label>
+
+                <input
+                    type="date"
+                    id="attendanceDateFilter"
+                >
+
+                <button
+                    type="button"
+                    id="clearDateFilter"
+                >
+                    All Dates
+                </button>
+
+            </div>
+
+
+            <!-- Attendance Summary -->
+            <div class="attendance-summary">
+
+                <div class="attendance-summary-card total-summary">
+                    <h3>Total</h3>
+                    <p id="totalAttendanceCount">0</p>
+                </div>
+
+                <div class="attendance-summary-card present-summary">
+                    <h3>Present</h3>
+                    <p id="presentAttendanceCount">0</p>
+                </div>
+
+                <div class="attendance-summary-card absent-summary">
+                    <h3>Absent</h3>
+                    <p id="absentAttendanceCount">0</p>
+                </div>
+
+                <div class="attendance-summary-card late-summary">
+                    <h3>Late</h3>
+                    <p id="lateAttendanceCount">0</p>
+                </div>
+
+            </div>
+
+
+            <p id="attendanceMessage">
+                Loading attendance records...
+            </p>
+
+
+            <!-- Search -->
+            <div class="search-container">
+
+                <input
+                    type="text"
+                    id="attendanceSearch"
+                    placeholder="Search by student, class, teacher or subject..."
+                >
+
+            </div>
+
+
+            <div class="sort-container">
+
+                <label for="attendanceClassFilter">
+                    Filter by Class:
+                </label>
+
+                <select id="attendanceClassFilter">
+                    <option value="">Select Class</option>
+                </select>
+
+            </div>
+            
+
+            <div class="sort-container">
+
+                <label for="attendanceSubjectFilter">
+                    Filter by Subject:
+                </label>
+
+                <select id="attendanceSubjectFilter" disabled>
+                    <option value="">All Subjects</option>
+                </select>
+
+            </div>
+            
+
+            <div class="sort-container">
+
+                <label for="attendanceTeacherFilter">
+                    Filter by Teacher:
+                </label>
+
+                <select id="attendanceTeacherFilter" disabled>
+                    <option value="">All Teachers</option>
+                </select>
+
+            </div>
+
+            <!-- Status Filter -->
+            <div class="sort-container">
+
+                <label for="attendanceFilter">
+                    Filter by Status:
+                </label>
+
+                <select id="attendanceFilter">
+                    <option value="all">All</option>
+                    <option value="Present">Present</option>
+                    <option value="Absent">Absent</option>
+                    <option value="Late">Late</option>
+                </select>
+
+            </div>
+
+
+            <!-- Attendance Table -->
+            <div class="table-responsive">
+
+                <table id="attendanceTable">
+
+                    <thead>
+                        <tr>
+                            <th>Roll No.</th>
+                            <th>Student Name</th>
+                            <th>Class</th>
+                            <th>Teacher Name</th>
+                            <th>Subject</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="attendanceTableBody">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <!-- Pagination -->
+            <div class="pagination-container">
+
+                <button id="prevPage" type="button" disabled>
+                    Previous
+                </button>
+
+                <span id="pageInfo">Page 1</span>
+
+                <button id="nextPage" type="button" disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+        <br>
+
+        <a href="/admin-dashboard.html">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Student Attendance Management System</p>
+    </footer>
+
+    <script src="/js/attendance.js"></script>
+
+</body>
+</html>

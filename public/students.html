@@ -1,0 +1,259 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Students Management</title>
+    <link rel="icon" type="image/png" href="/logo.png?v=2">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Students Management</h1>
+        <p>Student Attendance Management System</p>
+    </header>
+
+    <main>
+
+        <!-- Navigation Menu -->
+        <nav class="admin-navigation">
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/students.html">Students</a>
+            <a href="/teachers.html">Teachers</a>
+            <a href="/departments.html">Departments</a>
+            <a href="/classes.html">Classes</a>
+            <a href="/subjects.html">Subjects</a>
+            <a href="/assignments.html">Assignments</a>
+            <a href="/attendance.html">Attendance</a>
+        </nav>
+
+        <!-- Add / Edit Student Form -->
+        <section class="add-student-section">
+
+            <h2 id="studentFormTitle">Add New Student</h2>
+
+            <form id="addStudentForm">
+
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter student name"
+                    minlength="2"
+                    maxlength="100"
+                    required
+                >
+
+                <label for="studentEmail">Email</label>
+                <input
+                    type="email"
+                    id="studentEmail"
+                    placeholder="Enter student email"
+                    required
+                >
+
+                <label for="rollNumber">Roll Number</label>
+                <input
+                    type="text"
+                    id="rollNumber"
+                    placeholder="Enter roll number"
+                    inputmode="numeric"
+                    pattern="[0-9]*[1-9][0-9]*"
+                    maxlength="50"
+                    required
+                >
+
+                <!-- Department Dropdown -->
+                <label for="studentDepartment">Department</label>
+
+                <select id="studentDepartment" required>
+                    <option value="">Select Department</option>
+                </select>
+
+                <!-- Dependent Class Dropdown -->
+                <label for="studentClass">Class</label>
+
+                <select id="studentClass" required disabled>
+                    <option value="">Select Class</option>
+                </select>
+
+                <!-- Password Section -->
+                <div id="studentPasswordSection">
+
+                    <label for="studentPassword">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="studentPassword"
+                            placeholder="Create student password"
+                            minlength="8"
+                            maxlength="72"
+                            autocomplete="new-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="toggleStudentPassword"
+                            class="toggle-password"
+                            aria-label="Show password"
+                            aria-controls="studentPassword"
+                            title="Show password"
+                        >
+                            <svg
+                                id="studentPasswordEyeIcon"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    id="studentSubmitButton"
+                >
+                    Add Student
+                </button>
+
+                <!-- Cancel Edit Button -->
+                <button
+                    type="button"
+                    id="cancelStudentEdit"
+                    style="background-color: #6b7280;"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="addStudentMessage"></p>
+
+        </section>
+
+        <!-- Student Records -->
+        <h2>Student Records</h2>
+
+        <p id="studentsMessage">
+            Select a department and class to view students.
+        </p>
+
+        <!-- Search -->
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="studentSearch"
+                placeholder="Search by name, email or roll number..."
+            >
+
+        </div>
+
+        <!-- Department Filter -->
+        <div class="sort-container">
+
+            <label for="studentDepartmentFilter">
+                Filter by Department:
+            </label>
+
+            <select id="studentDepartmentFilter">
+                <option value="">Select Department</option>
+            </select>
+
+        </div>
+
+        <!-- Class Filter -->
+        <div class="sort-container">
+
+            <label for="studentClassFilter">
+                Filter by Class:
+            </label>
+
+            <select id="studentClassFilter" disabled>
+                <option value="">Select Class</option>
+            </select>
+
+        </div>
+
+        <!-- Students Table -->
+        <div class="table-responsive">
+
+            <table id="studentsTable">
+
+                <thead>
+                    <tr>
+                        <th>Roll No.</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Class</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="studentsTableBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+
+            <button
+                type="button"
+                id="prevPage"
+                disabled
+            >
+                Previous
+            </button>
+
+            <span id="pageInfo">Page 1</span>
+
+            <button
+                type="button"
+                id="nextPage"
+                disabled
+            >
+                Next
+            </button>
+
+        </div>
+
+        <br>
+
+        <a href="/admin-dashboard.html">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Student Attendance Management System</p>
+    </footer>
+
+    <script src="/js/students.js"></script>
+
+</body>
+</html>

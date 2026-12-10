@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Teachers Management</title>
+    <link rel="icon" type="image/png" href="/logo.png?v=2">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Teachers Management</h1>
+        <p>Student Attendance Management System</p>
+    </header>
+
+    <main>
+
+        <!-- Navigation Menu -->
+        <nav class="admin-navigation">
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/students.html">Students</a>
+            <a href="/teachers.html">Teachers</a>
+            <a href="/departments.html">Departments</a>
+            <a href="/classes.html">Classes</a>
+            <a href="/subjects.html">Subjects</a>
+            <a href="/assignments.html">Assignments</a>
+            <a href="/attendance.html">Attendance</a>
+        </nav>
+
+        <!-- Add / Edit Teacher Form -->
+        <section class="add-student-section">
+
+            <h2 id="teacherFormTitle">Add New Teacher</h2>
+
+            <form id="addTeacherForm">
+
+                <label for="fullName">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    placeholder="Enter teacher name"
+                    required
+                    minlength="2"
+                    maxlength="100"
+                >
+
+                <label for="teacherEmail">Email</label>
+                <input
+                    type="email"
+                    id="teacherEmail"
+                    placeholder="Enter teacher email"
+                    required
+                >
+
+                <label for="employeeId">Employee ID</label>
+                <input
+                    type="text"
+                    id="employeeId"
+                    placeholder="Enter employee ID"
+                    required
+                    maxlength="50"
+                >
+
+                <!-- Password Section -->
+                <div id="teacherPasswordSection">
+
+                    <label for="teacherPassword">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="teacherPassword"
+                            placeholder="Create teacher password"
+                            required
+                            minlength="8"
+                            maxlength="72"
+                            autocomplete="new-password"
+                        >
+
+                        <button
+                            type="button"
+                            id="toggleTeacherPassword"
+                            class="toggle-password"
+                            aria-label="Show password"
+                            aria-controls="teacherPassword"
+                            title="Show password"
+                        >
+                            <svg
+                                id="teacherPasswordEyeIcon"
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="20"
+                                height="20"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            >
+                                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Submit Button -->
+                <button
+                    type="submit"
+                    id="teacherSubmitButton"
+                >
+                    Add Teacher
+                </button>
+
+                <!-- Cancel Edit Button -->
+                <button
+                    type="button"
+                    id="cancelTeacherEdit"
+                    style="background-color: #6b7280;"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+
+            </form>
+
+            <p id="addTeacherMessage"></p>
+
+        </section>
+
+        <!-- Teacher Records -->
+        <h2>Teacher Records</h2>
+
+        <p id="teachersMessage">Loading teachers...</p>
+
+        <!-- Search -->
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="teacherSearch"
+                placeholder="Search by name, email or employee ID..."
+            >
+
+        </div>
+
+        <!-- Assignment Status Filter -->
+        <div class="sort-container">
+
+            <label for="teacherAssignmentFilter">
+                Assignment Status:
+            </label>
+
+            <select id="teacherAssignmentFilter">
+                <option value="">All Teachers</option>
+                <option value="assigned">Assigned Teachers</option>
+                <option value="unassigned">Unassigned Teachers</option>
+            </select>
+
+        </div>
+
+        <!-- Department Filter -->
+        <div class="sort-container">
+
+            <label for="teacherDepartmentFilter">
+                Filter by Department:
+            </label>
+
+            <select id="teacherDepartmentFilter">
+                <option value="">All Departments</option>
+            </select>
+
+        </div>
+
+        <!-- Class Filter -->
+        <div class="sort-container">
+
+            <label for="teacherClassFilter">
+                Filter by Class:
+            </label>
+
+            <select id="teacherClassFilter" disabled>
+                <option value="">All Classes</option>
+            </select>
+
+        </div>
+
+        <!-- Subject Filter -->
+        <div class="sort-container">
+
+            <label for="teacherSubjectFilter">
+                Filter by Subject:
+            </label>
+
+            <select id="teacherSubjectFilter" disabled>
+                <option value="">All Subjects</option>
+            </select>
+
+        </div>
+
+        <!-- Teachers Table -->
+        <div class="table-responsive">
+
+            <table id="teachersTable">
+
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Departments</th>
+                        <th>Subjects</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="teachersTableBody">
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- Pagination -->
+        <div class="pagination-container">
+
+            <button
+                type="button"
+                id="prevPage"
+                disabled
+            >
+                Previous
+            </button>
+
+            <span id="pageInfo">Page 1</span>
+
+            <button
+                type="button"
+                id="nextPage"
+                disabled
+            >
+                Next
+            </button>
+
+        </div>
+
+        <br>
+
+        <a href="/admin-dashboard.html">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+    <footer>
+        <p>Student Attendance Management System</p>
+    </footer>
+
+    <script src="/js/teachers.js"></script>
+
+</body>
+</html>

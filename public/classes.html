@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classes Management</title>
+    <link rel="icon" type="image/png" href="/logo.png?v=2">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Classes Management</h1>
+        <p>Manage Classes and Class Information</p>
+    </header>
+
+    <main>
+        <nav class="admin-navigation">
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/students.html">Students</a>
+            <a href="/teachers.html">Teachers</a>
+            <a href="/departments.html">Departments</a>
+            <a href="/classes.html">Classes</a>
+            <a href="/subjects.html">Subjects</a>
+            <a href="/assignments.html">Assignments</a>
+            <a href="/attendance.html">Attendance</a>
+        </nav>
+
+        <section class="add-student-section">
+            <h2 id="classFormTitle">Add New Class</h2>
+            <form id="addClassForm">
+                <label for="classDepartment">Department</label>
+
+                <select id="classDepartment" required>
+                    <option value="">Select Department</option>
+                </select>
+                <label for="className">Class Name</label>
+                <input
+                    type="text"
+                    id="className"
+                    placeholder="Enter class name"
+                    required
+                >
+                
+                <label for="classSection">Section</label>
+                <input
+                    type="text"
+                    id="classSection"
+                    placeholder="Enter section (e.g. A)"
+                >
+
+                <label for="academicYear">Academic Year</label>
+                <input
+                    type="text"
+                    id="academicYear"
+                    placeholder="e.g. 2026-2027"
+                    required
+                >
+
+                <button type="submit" id="classSubmitButton">
+                    Add Class
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelClassEdit"
+                    hidden
+                    style="background-color: #6b7280;"
+                >
+                    Cancel Edit
+                </button>
+            </form>
+
+            <p id="addClassMessage"></p>
+        </section>
+
+        <section>
+            <h2>Classes Records</h2>
+
+            <p id="classesMessage"></p>
+
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="classSearch"
+                    placeholder="Search by class, department or section..."
+                >
+            </div>
+            <div class="sort-container">
+
+                <label for="classDepartmentFilter">
+                    Filter by Department:
+                </label>
+
+                <select id="classDepartmentFilter">
+                    <option value="">All Departments</option>
+                </select>
+
+            </div>
+
+            <div class="table-responsive">
+                <table id="classesTable">
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th>Class Name</th>
+                            <th>Section</th>
+                            <th>Academic Year</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="classesTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            
+            <div class="pagination-container">
+
+                <button id="prevPage" type="button" disabled>
+                    Previous
+                </button>
+
+                <span id="pageInfo">Page 1</span>
+
+                <button id="nextPage" type="button" disabled>
+                    Next
+                </button>
+
+            </div>
+
+        </section>
+
+        <a href="/admin-dashboard.html">Back to Dashboard</a>
+    </main>
+
+    <footer>
+        <p>Student Attendance Management System</p>
+    </footer>
+
+    <script src="/js/classes.js"></script>
+</body>
+</html>

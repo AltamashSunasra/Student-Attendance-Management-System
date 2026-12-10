@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Student Attendance</title>
+    <link rel="icon" type="image/png" href="/logo.png?v=2">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Admin Dashboard</h1>
+        <p>Student Attendance Management System</p>
+    </header>
+
+    <main>
+        <nav class="admin-navigation">
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/students.html" id="studentsLink">Students</a>            
+            <a href="/teachers.html" id="teachersLink">Teachers</a>
+            <a href="/departments.html">Departments</a>
+            <a href="/classes.html">Classes</a>
+            <a href="/subjects.html">Subjects</a>
+            <a href="/assignments.html">Assignments</a>
+            <a href="/attendance.html">Attendance</a>
+        </nav>
+        <h2>Dashboard Overview</h2>
+        <p>Welcome, Admin!</p>
+
+        <section class="dashboard-cards">
+
+            <div class="dashboard-card">
+                <h3>Total Students</h3>
+                <p id="totalStudents">Loading...</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Total Teachers</h3>
+                <p id="totalTeachers">Loading...</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Total Classes</h3>
+                <p id="totalClasses">Loading...</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Attendance Records</h3>
+                <p id="totalAttendance">Loading...</p>
+            </div>
+
+        </section>
+
+        <button id="logoutButton">Logout</button>
+        <p id="dashboardMessage"></p>
+    </main>
+
+    <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>

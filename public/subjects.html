@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Subject Management</title>
+
+    <link rel="icon" type="image/png" href="/logo.png?v=2">
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>Subject Management</h1>
+
+        <p>Student Attendance Management System</p>
+
+    </header>
+
+    <main>
+
+        <!-- Admin Navigation -->
+        <nav class="admin-navigation">
+
+            <a href="/admin-dashboard.html">Dashboard</a>
+
+            <a href="/students.html">Students</a>
+
+            <a href="/teachers.html">Teachers</a>
+
+            <a href="/departments.html">Departments</a>
+
+            <a href="/classes.html">Classes</a>
+
+            <a href="/subjects.html">Subjects</a>
+
+            <a href="/assignments.html">Assignments</a>
+
+            <a href="/attendance.html">Attendance</a>
+
+        </nav>
+
+
+        <div class="container">
+
+            <!-- Add / Edit Subject -->
+            <section class="card subject-form-card">
+
+                <h2 id="subjectFormTitle">
+                    Add New Subject
+                </h2>
+
+                <form id="addSubjectForm">
+
+                    <label for="subjectName">
+                        Subject Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subjectName"
+                        placeholder="Enter subject name"
+                        maxlength="100"
+                        required
+                    >
+
+
+                    <label for="subjectCode">
+                        Subject Code
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subjectCode"
+                        placeholder="Enter subject code"
+                        maxlength="30"
+                        required
+                    >
+
+
+                    <button
+                        type="submit"
+                        id="subjectSubmitButton"
+                    >
+                        Add Subject
+                    </button>
+
+
+                    <button
+                        type="button"
+                        id="cancelSubjectEdit"
+                        hidden
+                    >
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+                <p
+                    id="addSubjectMessage"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+
+            <!-- Assign Subject to Class -->
+            <section class="card subject-form-card">
+
+                <h2>Assign Subject to Class</h2>
+
+                <form id="assignSubjectForm">
+
+                    <label for="mappingDepartment">
+                        Department
+                    </label>
+
+                    <select
+                        id="mappingDepartment"
+                        required
+                    >
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                    </select>
+
+
+                    <label for="mappingClass">
+                        Class
+                    </label>
+
+                    <select
+                        id="mappingClass"
+                        required
+                        disabled
+                    >
+
+                        <option value="">
+                            Select Class
+                        </option>
+
+                    </select>
+
+
+                    <label for="mappingSubject">
+                        Subject
+                    </label>
+
+                    <select
+                        id="mappingSubject"
+                        required
+                        disabled
+                    >
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                    </select>
+
+
+                    <button
+                        type="submit"
+                        id="mappingSubmitButton"
+                        disabled
+                    >
+                        Assign Subject
+                    </button>
+
+                </form>
+
+                <p
+                    id="addMappingMessage"
+                    aria-live="polite"
+                ></p>
+
+            </section>
+
+
+            <!-- Subject Records -->
+            <section class="card">
+
+                <h2>Subject Records</h2>
+
+                <p
+                    id="subjectsMessage"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- Subject Search -->
+                <div class="search-container">
+
+                    <input
+                        type="search"
+                        id="subjectSearch"
+                        placeholder="Search by subject name or code..."
+                        aria-label="Search subjects"
+                    >
+
+                </div>
+
+
+                <!-- Department Filter -->
+                <div class="sort-container">
+
+                    <label for="subjectDepartmentFilter">
+                        Filter by Department
+                    </label>
+
+                    <select id="subjectDepartmentFilter">
+
+                        <option value="">
+                            All Departments
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Class Filter -->
+                <div class="sort-container">
+
+                    <label for="subjectClassFilter">
+                        Filter by Class
+                    </label>
+
+                    <select
+                        id="subjectClassFilter"
+                        disabled
+                    >
+
+                        <option value="">
+                            All Classes
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Subject Mapping Status -->
+                <div class="sort-container">
+
+                    <label for="subjectMappingFilter">
+                        Mapping Status
+                    </label>
+
+                    <select id="subjectMappingFilter">
+
+                        <option value="">
+                            All Subjects
+                        </option>
+
+                        <option value="mapped">
+                            Mapped Subjects
+                        </option>
+
+                        <option value="unmapped">
+                            Unmapped Subjects
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Subject Records Table -->
+                <div class="table-responsive">
+
+                    <table id="subjectsTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Subject Code</th>
+
+                                <th>Subject Name</th>
+
+                                <th>Department</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="subjectsTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Subject Pagination -->
+                <div class="pagination-container">
+
+                    <button
+                        id="prevPage"
+                        type="button"
+                        disabled
+                    >
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">
+                        Page 1
+                    </span>
+
+                    <button
+                        id="nextPage"
+                        type="button"
+                        disabled
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Class-Subject Mapping Records -->
+            <section class="card">
+
+                <h2>Class-Subject Mapping Records</h2>
+
+                <p
+                    id="mappingsMessage"
+                    aria-live="polite"
+                ></p>
+
+
+                <!-- Mapping Search -->
+                <div class="search-container">
+
+                    <input
+                        type="search"
+                        id="mappingSearch"
+                        placeholder="Search by subject, class or department..."
+                        aria-label="Search class-subject mappings"
+                    >
+
+                </div>
+
+
+                <!-- Mapping Department Filter -->
+                <div class="sort-container">
+
+                    <label for="mappingDepartmentFilter">
+                        Filter by Department
+                    </label>
+
+                    <select id="mappingDepartmentFilter">
+
+                        <option value="">
+                            Select Department
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Mapping Class Filter -->
+                <div class="sort-container">
+
+                    <label for="mappingClassFilter">
+                        Filter by Class
+                    </label>
+
+                    <select
+                        id="mappingClassFilter"
+                        disabled
+                    >
+
+                        <option value="">
+                            Select Class
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- Mapping Records Table -->
+                <div class="table-responsive">
+
+                    <table id="mappingsTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Department</th>
+
+                                <th>Class</th>
+
+                                <th>Subject Code</th>
+
+                                <th>Subject Name</th>
+
+                                <th>Assigned Teachers</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="mappingsTableBody">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Mapping Pagination -->
+                <div class="pagination-container">
+
+                    <button
+                        id="mappingPrevPage"
+                        type="button"
+                        disabled
+                    >
+                        Previous
+                    </button>
+
+                    <span id="mappingPageInfo">
+                        Page 1
+                    </span>
+
+                    <button
+                        id="mappingNextPage"
+                        type="button"
+                        disabled
+                    >
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- Back to Dashboard -->
+        <a href="/admin-dashboard.html">
+            Back to Dashboard
+        </a>
+
+    </main>
+
+
+    <footer>
+        Student Attendance Management System
+    </footer>
+
+
+    <script src="/js/subjects.js"></script>
+
+</body>
+
+</html>

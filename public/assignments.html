@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Assignment Management</title>
+    <link rel="icon" type="image/png" href="/logo.png?v=2">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Assignment Management</h1>
+        <p>Student Attendance Management System</p>
+    </header>
+
+    <main>
+
+        <nav class="admin-navigation">
+            <a href="/admin-dashboard.html">Dashboard</a>
+            <a href="/students.html">Students</a>
+            <a href="/teachers.html">Teachers</a>
+            <a href="/departments.html">Departments</a>
+            <a href="/classes.html">Classes</a>
+            <a href="/subjects.html">Subjects</a>
+            <a href="/assignments.html">Assignments</a>
+            <a href="/attendance.html">Attendance</a>
+        </nav>
+
+        <div class="container">
+
+            <!-- Assignment Form -->
+
+            <section class="card assignment-form-card">
+
+                <h2>Add New Assignment</h2>
+
+                <form id="addAssignmentForm">
+
+                    <label for="assignmentTeacher">Teacher</label>
+
+                    <select id="assignmentTeacher" required>
+                        <option value="">Select Teacher</option>
+                    </select>
+
+                    <label for="assignmentClass">Class</label>
+
+                    <select id="assignmentClass" required>
+                        <option value="">Select Class</option>
+                    </select>
+
+                    <label for="assignmentSubject">Subject</label>
+
+                    <select id="assignmentSubject" required>
+                        <option value="">Select Subject</option>
+                    </select>
+
+                    <button type="submit" id="assignmentSubmitButton">
+                        Add Assignment
+                    </button>
+
+                    <button type="button" id="cancelAssignmentEdit" hidden>
+                        Cancel Edit
+                    </button>
+
+                </form>
+
+                <p id="addAssignmentMessage"></p>
+
+            </section>
+
+
+            <!-- Assignment Records -->
+
+            <section class="card">
+
+                <h2>Assignment Records</h2>
+
+                <p id="assignmentsMessage"></p>
+
+                <input
+                    type="search"
+                    id="assignmentSearch"
+                    placeholder="Search assignments..."
+                    aria-label="Search assignments"
+                >
+
+                <div class="table-responsive">
+
+                    <table id="assignmentsTable">
+
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Teacher Name</th>
+                                <th>Class Name</th>
+                                <th>Section</th>
+                                <th>Subject Name</th>
+                                <th>Subject Code</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="assignmentsTableBody"></tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Pagination -->
+
+                <div class="pagination-container">
+
+                    <button id="prevPage" type="button" disabled>
+                        Previous
+                    </button>
+
+                    <span id="pageInfo">Page 1</span>
+
+                    <button id="nextPage" type="button" disabled>
+                        Next
+                    </button>
+
+                </div>
+
+            </section>
+
+        </div>
+
+        <a href="/admin-dashboard.html">Back to Dashboard</a>
+
+    </main>
+
+    <footer>
+        Student Attendance Management System
+    </footer>
+
+    <script src="/js/assignments.js"></script>
+
+</body>
+
+</html>
